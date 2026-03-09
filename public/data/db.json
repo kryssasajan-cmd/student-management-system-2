@@ -1,0 +1,38 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "department": "Computer Science",
+      "enrolledCourses": [101]
+    },
+    {
+      "id": 2,
+      "name": "John Smith",
+      "email": "john@example.com",
+      "department": "Mathematics",
+      "enrolledCourses": []
+    }
+  ],
+  "courses": [
+    {
+      "id": 101,
+      "name": "Angular Fundamentals",
+      "instructor": "Dr. Smith",
+      "duration": "8 weeks",
+      "capacity": 30,
+      "enrolledCount": 15,
+      "description": "Learn the basics of Angular framework."
+    },
+    {
+      "id": 102,
+      "name": "TypeScript Deep Dive",
+      "instructor": "Prof. Johnson",
+      "duration": "6 weeks",
+      "capacity": 20,
+      "enrolledCount": 18,
+      "description": "Advanced TypeScript concepts and patterns."
+    }
+  ]
+}

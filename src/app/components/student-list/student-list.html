@@ -1,0 +1,51 @@
+<div class="list-header">
+  <h2>Student Database</h2>
+  <button mat-fab extended color="primary" routerLink="/students/add">
+    <mat-icon>person_add</mat-icon>
+    New Student
+  </button>
+</div>
+
+<div class="glass-panel" style="padding: 30px;">
+  <div class="filter-container">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search Students</mat-label>
+      <mat-icon matPrefix style="margin-right: 8px; color: var(--text-muted);">search</mat-icon>
+      <input matInput [(ngModel)]="searchText" placeholder="e.g. Jane Doe">
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="students | filter:searchText:'name'" class="mat-elevation-z0">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let student"> #{{student.id}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Full Name </th>
+      <td mat-cell *matCellDef="let student"> 
+        <div style="display: flex; align-items: center;">
+          <mat-icon style="font-size: 20px; width: 20px; height: 20px; margin-right: 10px; color: #764ba2;">account_circle</mat-icon>
+          {{student.name}} 
+        </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef> Email </th>
+      <td mat-cell *matCellDef="let student"> 
+        <span style="color: var(--text-muted);">{{student.email}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="department">
+      <th mat-header-cell *matHeaderCellDef> Department </th>
+      <td mat-cell *matCellDef="let student"> 
+        <span class="dept-badge">{{student.department}}</span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

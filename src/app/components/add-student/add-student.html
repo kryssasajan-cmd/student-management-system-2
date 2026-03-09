@@ -1,0 +1,48 @@
+<div style="display: flex; align-items: center; margin-bottom: 25px;">
+  <mat-icon style="font-size: 32px; width: 32px; height: 32px; margin-right: 12px; color: #764ba2;">person_add</mat-icon>
+  <h2>Add New Student</h2>
+</div>
+
+<div class="form-wrapper">
+  <div class="glass-panel add-student-form">
+    <div class="form-inner">
+      <form #studentForm="ngForm" (ngSubmit)="studentForm.form.valid && onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Student Name</mat-label>
+          <mat-icon matPrefix style="margin-right: 8px;">badge</mat-icon>
+          <input matInput name="name" [(ngModel)]="student.name" required #name="ngModel">
+          @if (name.invalid && (name.dirty || name.touched)) {
+            <mat-error>Name is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <mat-icon matPrefix style="margin-right: 8px;">alternate_email</mat-icon>
+          <input matInput type="email" name="email" [(ngModel)]="student.email" required email #email="ngModel">
+          @if (email.invalid && (email.dirty || email.touched)) {
+            <mat-error>
+              @if (email.errors?.['required']) { Email is required }
+              @if (email.errors?.['email']) { Invalid email format }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-icon matPrefix style="margin-right: 8px;">business</mat-icon>
+          <input matInput name="department" [(ngModel)]="student.department" required #dept="ngModel">
+          @if (dept.invalid && (dept.dirty || dept.touched)) {
+            <mat-error>Department is required</mat-error>
+          }
+        </mat-form-field>
+
+        <div style="margin-top: 20px;">
+          <button mat-raised-button color="primary" type="submit" [disabled]="studentForm.invalid" style="width: 100%; height: 50px; border-radius: 12px; font-size: 16px;">
+            Save Student Details
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
