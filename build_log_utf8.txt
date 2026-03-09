@@ -1,0 +1,61 @@
+﻿[33mΓ¥»[39m Building...
+[32mΓ£ö[39m Building...
+Application bundle generation failed. [2.697 seconds] - 2026-03-09T17:44:21.228Z
+
+node.exe : 
+[1m[31m[31mX [41;3
+1m[[41;97mERROR[41;3
+1m][0m [1mCould not 
+resolve "@angular/anim
+ations/browser"[0m
+At line:1 char:1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: ([1m[31m   
+ [31mX...ns/browse    
+r"[0m:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+
+    node_modules/@angu
+lar/platform-browser/f
+esm2022/animations-asy
+nc.mjs:36:51:
+[37m      36 Γöé 
+....moduleImpl ?? impo
+rt([32m'@angular/anim
+ations/browser'[37m).
+then(m => m);
+         Γò╡          
+                [32m~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~[0m
+
+  You can mark the 
+path "@angular/animati
+ons/browser" as 
+external to exclude 
+it from the bundle, 
+which will remove 
+this error and leave 
+the unresolved path 
+in the bundle. You 
+can also add 
+".catch()" here to 
+handle this failure 
+at run-time instead 
+of bundle-time.
+
+[39m[22m
